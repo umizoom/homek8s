@@ -25,7 +25,7 @@ spec:
       hostNetwork: true
       containers:
           # https://github.com/homebridge/docker-homebridge/pkgs/container/homebridge
-        - image: ghcr.io/homebridge/homebridge:2026-11-15@sha256:f521cfbc8ff88bcf9d01d6a60a1127cf6aab972cb721eca1598a90f601190975
+        - image: ghcr.io/homebridge/homebridge:2026-12-03@sha256:f99be1037ec7e221e3e2d75f4b0f0d6a8d5694bff499d6c245f3881c48f4db14
           resources:
             limits:
               memory: 512Mi
