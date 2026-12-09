@@ -25,7 +25,7 @@ spec:
             # .NET parses DOTNET_GC* values as hex: 0x5A = 90% of the 2Gi limit (default is 75%)
             - name: DOTNET_GCHeapHardLimitPercent
               value: "0x5A"
-          image: chaptarr/chaptarr:0.9.1000
+          image: chaptarr/chaptarr:0.9.1001
           resources:
             requests:
               memory: 1Gi
