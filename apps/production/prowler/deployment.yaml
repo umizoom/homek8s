@@ -55,7 +55,7 @@ spec:
             - name: VPN_ADDITIONAL_PORTS
               value: "443/tcp"
               # https://hotio.dev/containers/prowlarr/#tags
-          image: ghcr.io/hotio/prowlarr:release-3.1.0.5799@sha256:190985b11039b62dfb22d20acd012bedf7aa0a2bbf363e58c3bd570b55c17442
+          image: ghcr.io/hotio/prowlarr:release-3.1.0.5799@sha256:6a1f9759039bff6585f15cae7a72dd059bdfa3e3debda04aff652bf2ecdd135f
           resources:
             limits:
               memory: 512Mi
