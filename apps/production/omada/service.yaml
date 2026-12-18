@@ -15,6 +15,8 @@ spec:
     - {name: manage-https, port: 8043, targetPort: 8043, protocol: TCP}
     - {name: manage-http, port: 8088, targetPort: 8088, protocol: TCP}
     - {name: portal-https, port: 8843, targetPort: 8843, protocol: TCP}
+    # Firmware upgrades: ES switches on 6.3, all devices from 6.4 on.
+    - {name: upgrade-https, port: 8044, targetPort: 8044, protocol: TCP}
     - {name: manager-v1, port: 29811, targetPort: 29811, protocol: TCP}
     - {name: adopt-v1, port: 29812, targetPort: 29812, protocol: TCP}
     - {name: upgrade-v1, port: 29813, targetPort: 29813, protocol: TCP}
