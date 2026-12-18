@@ -16,6 +16,9 @@ spec:
       labels:
         app: omada
     spec:
+      # Give the embedded MongoDB time to shut down cleanly (upstream
+      # recommends 60s; an unclean stop can corrupt the database).
+      terminationGracePeriodSeconds: 60
       containers:
         # https://github.com/mbentley/docker-omada-controller
         - name: omada
@@ -35,6 +38,7 @@ spec:
             - {name: manage-https, containerPort: 8043, protocol: TCP}
             - {name: manage-http, containerPort: 8088, protocol: TCP}
             - {name: portal-https, containerPort: 8843, protocol: TCP}
+            - {name: upgrade-https, containerPort: 8044, protocol: TCP}
             - {name: discovery, containerPort: 29810, protocol: UDP}
             - {name: manager-v1, containerPort: 29811, protocol: TCP}
             - {name: adopt-v1, containerPort: 29812, protocol: TCP}
