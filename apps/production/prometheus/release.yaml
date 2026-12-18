@@ -32,9 +32,6 @@ spec:
           limits:
             memory: 64Mi
       enabled: true
-      image:
-        # chart default (v0.27.0) has no webhook_url_file for Discord; added in v0.28.1
-        tag: v0.28.1
       # silences reset when the pod restarts; acceptable until alerting has proven itself
       persistence:
         enabled: false
