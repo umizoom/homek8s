@@ -196,7 +196,7 @@ machine:
         # The disk used for installations.
         disk: /dev/nvme1n1
         # Allows for supplying the image used to perform the installation.
-        image: factory.talos.dev/metal-installer/a34a81c20f74790775e3aa56e33d959cda63ea978916cbd0e34218b5c097ff0a:v1.14.1
+        image: factory.talos.dev/metal-installer/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba:v1.14.1
         # Indicates if the installation disk should be wiped at installation time.
         wipe: false
         # # Look up disk using disk attributes like model, size, serial and others.
@@ -547,8 +547,8 @@ sops:
     azure_kv: []
     hc_vault: []
     age: []
-    lastmodified: "2026-10-30T23:00:06Z"
-    mac: ENC[AES256_GCM,data:CstgLoPqif1JPq6/+tz676PlHrykkB8ud2QzFLoDio7yMcwG3XzofmtSTjXbmhx/tCHqc3/fV2sPGOzRImAKbAgA/XWD/oh4oU9mQxY/M91c5gY4w4g3dg7fFa97zV4ADIKJ+dB3uwX2UNgUqCaOJKqi5eUlPH35LvCCCF9AMdY=,iv:jtlUcpVmwZkcbBr/V1ff4Qd8NuQvoYGgnCF3bswXqkg=,tag:gPPx7+sf7tQgA7JMNtXeHQ==,type:str]
+    lastmodified: "2026-12-20T14:38:31Z"
+    mac: ENC[AES256_GCM,data:VCQFCFPfVNXcfoFYGtpq6II2V2VbxTlmCG+mU9H1OYXyorbWb1Y7Y4GDNvoqDiCLiFTYN2/obK5RK7vkNUdW1UrqSzGu1uQIjYvUyj3NVYu+1jTBfXkzBwAIg/tZ6JaJJfrc34XbBrAmSRHZw5FpysFELf0riMQsgTmR9bH/rfE=,iv:k6T19lR28gMd5ZflrpEho7aTJQc1iu1Ewt8OacTs+Rw=,tag:PHHqdUcFC7QYy5sGBfeE4Q==,type:str]
     pgp:
         - created_at: "2026-09-27T19:57:34Z"
           enc: |-
