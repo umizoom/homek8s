@@ -66,6 +66,25 @@
       "prBodyNotes": [
         "📝 [Release notes for chart {{{newVersion}}}](https://github.com/nginx/kubernetes-ingress/releases?q=%22version+{{{newVersion}}}+of+the+chart%22&expanded=true)"
       ]
+    },
+    {
+      "description": "Talos installer: factory.talos.dev cannot list tags, so look them up on installer-base, which is tagged with every Talos release",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^factory\\.talos\\.dev\\//"
+      ],
+      "overridePackageName": "ghcr.io/siderolabs/installer-base"
+    },
+    {
+      "description": "Talos machine configs are SOPS-encrypted: Renovate's edit breaks the SOPS MAC, so these PRs are notifications only",
+      "matchFileNames": [
+        "talos/**"
+      ],
+      "prBodyNotes": [
+        "⚠️ Do not merge: this edit breaks the SOPS MAC of the `talos/` configs (`sops --decrypt` fails with \"MAC mismatch\"). Apply the update with `task talos:upgrade VERSION=...` or `task talos:k8s_version VERSION=...` instead (see README), then close this PR."
+      ]
     }
   ]
 }

@@ -25,7 +25,7 @@
       changed_when: false
       register: installer_image
       check_mode: false
-      command: yq -r '.machine.install.image' talos/{{ inventory_hostname }}.yaml
+      command: yq -r '.machine.install.image' {{ playbook_dir }}/../../talos/{{ inventory_hostname }}.yaml
 
     - name: Print Upgrading message
       delegate_to: localhost
@@ -46,6 +46,7 @@
 
     - name: Wait for upgraded nodes to become healthy
       delegate_to: localhost
+      when: not ansible_check_mode  # nothing was upgraded, and the command never runs in --check
       command: talosctl health --nodes {{ hostvars[inventory_hostname].IP }}
       register: health_check
       until: "'waiting for all k8s nodes to report schedulable: OK' in health_check.stderr_lines"
