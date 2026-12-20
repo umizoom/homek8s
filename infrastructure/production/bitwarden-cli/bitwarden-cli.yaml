@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: bitwarden-cli
-          image: ghcr.io/umizoom/bitwarden-cli:2026.9.1
+          image: ghcr.io/umizoom/bitwarden-cli:2026.9.1@sha256:e09379f3b0cdd85ee2d5b0bb1cf3a47119cfed3baa177ef4c0915afbed4fc898
           resources:
             limits:
               memory: 512Mi
