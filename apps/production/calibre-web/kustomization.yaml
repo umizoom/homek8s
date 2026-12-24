@@ -5,3 +5,8 @@ resources:
   - volume-claim.yaml
   - deployment.yaml
   - service.yaml
+configMapGenerator:
+  - name: calibre-web-chaptarr-import
+    files:
+      - chaptarr-import/run.sh
+      - chaptarr-import/chaptarr_import.py
