@@ -114,6 +114,8 @@ The general idea is the Operator calls the bitwarden-cli via a GET to `http://bi
 
 Only the pods in the namespace `external-secrets` can poll the `bitwarden-cli`. This is achieved via a `NetworkPolicy`.
 
+Flannel does not enforce network policies on its own. `cluster.network.cni.flannel.kubeNetworkPoliciesEnabled` in the Talos control-plane configs runs `kube-network-policies` next to it. After changing that setting on the nodes, apply it with `talosctl upgrade-k8s --to <current version>`, which re-applies the Flannel manifest.
+
 The `bitwarden-cli` quries vault and returns the secret. The Operator then creates a K8s native `Secret` in the cluster based of the ExternalSecret spec.
 
 For detailed information, see the [.](https://external-secrets.io/latest/examples/bitwarden/)
