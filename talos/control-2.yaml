@@ -418,6 +418,10 @@ cluster:
             #     # URLs containing manifests to apply for the CNI.
             #     urls:
             #         - https://docs.projectcalico.org/archive/v3.20/manifests/canal.yaml
+        cni:
+            name: flannel
+            flannel:
+                kubeNetworkPoliciesEnabled: true
     # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
     token: ENC[AES256_GCM,data:PGU5JNAzLeaX5R7xYzFWecUtGUcFelY=,iv:MWaF7lqNlza/iujwL7ZprTOyJ7q3ZgICU7OdogiLtoI=,tag:p/tSuPMe8/qGdTqKeqrbdg==,type:str]
     # A key used for the [encryption of secret data at rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
@@ -547,8 +551,8 @@ sops:
     azure_kv: []
     hc_vault: []
     age: []
-    lastmodified: "2026-12-20T14:55:21Z"
-    mac: ENC[AES256_GCM,data:vpmu02nWejejBnCPRwNoa1T/dmyYI7O4u1g3ph2qD4+xEiwmh19H3SyD/1qS6ywAX6m4NHxQWffRnjxxBpRHBIwdFIn+EPii+soO7IEmdE4qVKFQ4uTY17omWkZs3WaX3kHQMHk4SaaQZSBYPdYW6Ouurtop02Vqgwuixaw0BXc=,iv:AGlgzoTkWu7XQNanSrwavhYxvAV68bxh5E86+4ZNVIk=,tag:F2Xb62zLT5nl70w2qB0Ilw==,type:str]
+    lastmodified: "2026-12-24T22:17:13Z"
+    mac: ENC[AES256_GCM,data:O9mOBtMdy0wtFV2Z4BQEvM1ooFy289yDF7OvSaqnpsg3h2+dhUenunBdLI4XtjjwmDywSLEUo4li59a1F11NadFwlHXqJvPLyHLapLzHvfH4X0sFBYD2GLIg6UMB08IAi58e5S5oTCsS/Kb2qZwn9d9P7uJ2dLvROwiB7/ve2LQ=,iv:pb12XKjedP3oTwUHz+TljLNMyf8GIxxBu5qQHLU6RJg=,tag:hzEhANzrR6xJPPWDckCNxA==,type:str]
     pgp:
         - created_at: "2026-09-27T19:57:34Z"
           enc: |-
