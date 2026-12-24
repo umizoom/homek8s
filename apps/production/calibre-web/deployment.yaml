@@ -22,6 +22,13 @@ spec:
               value: "1000"
             - name: TZ
               value: Etc/UTC
+            # Optional, so Calibre-Web still starts if the secret is missing
+            - name: CHAPTARR_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chaptarr-external
+                  key: api_key
+                  optional: true
             - name: DOCKER_MODS
               value: linuxserver/mods:universal-calibre
               # https://github.com/linuxserver/docker-calibre-web/releases
@@ -39,6 +46,14 @@ spec:
               name: calibre-web-config
             - mountPath: /books
               name: calibre-web-books
+            - mountPath: /custom-services.d/chaptarr-import
+              name: chaptarr-import
+              subPath: run.sh
+              readOnly: true
+            - mountPath: /opt/chaptarr-import/chaptarr_import.py
+              name: chaptarr-import
+              subPath: chaptarr_import.py
+              readOnly: true
       restartPolicy: Always
       volumes:
         - name: calibre-web-config
@@ -47,3 +62,6 @@ spec:
         - name: calibre-web-books
           persistentVolumeClaim:
             claimName: calibre-web-books
+        - name: chaptarr-import
+          configMap:
+            name: calibre-web-chaptarr-import

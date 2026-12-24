@@ -49,6 +49,31 @@ spec:
             periodSeconds: 60
             failureThreshold: 3
             timeoutSeconds: 5
+        # Serves the ebooks read-only to the importer in the calibre-web pod
+        - name: files
+          image: nginxinc/nginx-unprivileged:1.31.7-alpine-slim@sha256:a8cb0f33d51fa107c96fd2bd3a71aaf564ec131e9d2bdf8700944f0ed8b170d7
+          env:
+            - name: CHAPTARR_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chaptarr-external
+                  key: api_key
+            - name: NGINX_ENVSUBST_FILTER
+              value: ^CHAPTARR_API_KEY$
+          resources:
+            limits:
+              memory: 64Mi
+          ports:
+            - name: files
+              containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /etc/nginx/templates
+              name: chaptarr-files
+              readOnly: true
+            - mountPath: /data
+              name: chaptarr-media
+              readOnly: true
       restartPolicy: Always
       volumes:
         - name: chaptarr-config
@@ -57,3 +82,6 @@ spec:
         - name: chaptarr-media
           persistentVolumeClaim:
             claimName: media-pvc
+        - name: chaptarr-files
+          configMap:
+            name: chaptarr-files

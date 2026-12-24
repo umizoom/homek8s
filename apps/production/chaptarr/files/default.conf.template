@@ -1,0 +1,17 @@
+# Read-only access to the ebooks for the importer in the calibre-web pod.
+# Chaptarr's API has no way to download a book file.
+server {
+    listen 8080;
+    access_log off;
+
+    location / {
+        return 404;
+    }
+
+    location /books/ {
+        if ($http_x_api_key != "${CHAPTARR_API_KEY}") {
+            return 401;
+        }
+        alias /data/media/books/;
+    }
+}
