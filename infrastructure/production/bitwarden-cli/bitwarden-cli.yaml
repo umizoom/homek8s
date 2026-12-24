@@ -114,7 +114,11 @@ spec:
       app.kubernetes.io/name: bitwarden-cli
   ingress:
   - from:
-      - podSelector:
+      # External Secrets runs in its own namespace; a podSelector alone only matches this one
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: external-secrets
+        podSelector:
           matchLabels:
             app.kubernetes.io/instance: external-secrets
             app.kubernetes.io/name: external-secrets
