@@ -33,7 +33,7 @@ spec:
               value: linuxserver/mods:universal-calibre
               # https://github.com/linuxserver/docker-calibre-web/releases
               # https://github.com/janeczku/calibre-web/releases
-          image: lscr.io/linuxserver/calibre-web:0.6.28-ls415@sha256:280408b88e21b7ea835ab8b2840ac042fe82b22dfa06623439dafe1c88ead430
+          image: lscr.io/linuxserver/calibre-web:0.6.28-ls416@sha256:116efb31d67d1b46481fd3e4365ef7ae65fea8c84bdc155022b49a167cd4a4ad
           resources:
             limits:
               memory: 768Mi
