@@ -32,6 +32,10 @@ spec:
               value: Etc/UTC
             - name: UMASK
               value: "002"
+            # Trust X-Forwarded-For from the nginx ingress (pod network) so
+            # DisabledForLocalAddresses sees the real client IP
+            - name: PROWLARR__SERVER__TRUSTEDNETWORKS
+              value: "10.244.0.0/16"
             - name: VPN_ENABLED
               value: "false"
             - name: VPN_PROVIDER
